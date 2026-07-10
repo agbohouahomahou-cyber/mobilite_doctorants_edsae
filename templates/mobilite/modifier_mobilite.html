@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Modifier ma mobilité{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+    <h1 class="text-xl font-semibold text-slate-800 mb-6">Modifier ma mobilité</h1>
+    <form method="post" enctype="multipart/form-data" class="space-y-4">
+        {% csrf_token %}
+        {% for field in form %}
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <p class="text-red-600 text-xs mt-1">{{ field.errors|striptags }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit"
+            class="w-full bg-slate-800 text-white rounded-md py-2 font-medium hover:bg-slate-700 transition">
+            Enregistrer
+        </button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Suivi de mobilité{% endblock %} — EDSAE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          forest: { DEFAULT:'#1B4332', dark:'#12301F', mid:'#2D6A4F', soft:'#74C69D' },
+          cream: '#F8F7F2',
+          ink: '#1B1F1D',
+          slate2: '#5C6B62',
+          line: '#E4E4DC',
+          gold: '#C9A227',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"','serif'],
+          body: ['Inter','sans-serif'],
+          mono: ['"DM Mono"','monospace'],
+        }
+      }}
+    }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+
+        /* Styles génériques pour les widgets Django (rendus sans classes par {{ field }}) */
+        .styled-form input[type="text"],
+        .styled-form input[type="number"],
+        .styled-form input[type="date"],
+        .styled-form input[type="email"],
+        .styled-form input[type="password"],
+        .styled-form input[type="file"],
+        .styled-form select,
+        .styled-form textarea {
+            width: 100%;
+            border: 1px solid #E4E4DC;
+            background: #F8F7F2;
+            border-radius: 0.5rem;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.875rem;
+            color: #1B1F1D;
+            font-family: 'Inter', sans-serif;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .styled-form input:focus,
+        .styled-form select:focus,
+        .styled-form textarea:focus {
+            outline: none;
+            border-color: #1B4332;
+            box-shadow: 0 0 0 3px rgba(27,67,50,0.12);
+        }
+        .styled-form input[type="file"] {
+            padding: 0.4rem 0.5rem;
+            background: white;
+        }
+        .filter-form select,
+        .filter-form input {
+            border: 1px solid #E4E4DC;
+            background: white;
+            border-radius: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            color: #1B1F1D;
+            min-width: 160px;
+        }
+        .filter-form select:focus,
+        .filter-form input:focus {
+            outline: none;
+            border-color: #1B4332;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-cream text-ink min-h-screen flex flex-col">
+
+    <nav class="bg-cream/95 backdrop-blur sticky top-0 z-50 border-b border-line">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex items-center justify-between gap-3">
+                <a href="{% url 'mobilite:accueil' %}" class="flex items-center gap-3 group min-w-0">
+                    <span class="w-12 h-12 rounded-full bg-white border border-forest/15 shadow-[0_8px_24px_rgba(27,67,50,0.18)] p-0.5 flex items-center justify-center overflow-hidden shrink-0">
+                        <img src="{% static 'images/logo_edsae.jpeg' %}" alt="Logo EDSAE" class="w-full h-full object-cover rounded-full">
+                    </span>
+                    <span class="leading-tight min-w-0">
+                        <span class="font-display font-semibold text-lg text-forest block tracking-wide">EDSAE</span>
+                        <span class="font-display italic text-xs text-slate2 block -mt-1">Suivi de Mobilité</span>
+                    </span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="{% url 'mobilite:accueil' %}" class="text-ink hover:text-forest transition">Accueil</a>
+                    {% if user.is_authenticated %}
+                        {% if user.is_ssad %}
+                            <a href="{% url 'mobilite:vue_globale' %}" class="text-slate2 hover:text-forest transition">Mobilité</a>
+                        {% else %}
+                            <a href="{% url 'mobilite:mes_mobilites' %}" class="text-slate2 hover:text-forest transition">Mobilité</a>
+                        {% endif %}
+                    {% endif %}
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3 text-sm">
+                    {% if user.is_authenticated %}
+                        <span class="hidden sm:inline text-slate2 max-w-[140px] truncate">{{ user.email }}</span>
+                        <a href="{% url 'comptes:deconnexion' %}" class="font-semibold text-ink border border-line px-3 sm:px-4 py-2 rounded-md hover:border-forest transition">Déconnexion</a>
+                    {% else %}
+                        <a href="{% url 'comptes:connexion' %}" class="hidden sm:inline-block font-semibold text-ink border border-line px-3 sm:px-4 py-2 rounded-md hover:border-forest transition">Connexion</a>
+                        <a href="{% url 'comptes:inscription' %}" class="font-semibold text-white bg-forest px-3 sm:px-4 py-2 rounded-md hover:bg-forest-dark transition">S'inscrire</a>
+                    {% endif %}
+
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center rounded-md border border-line p-2 text-ink md:hidden" aria-expanded="false" aria-controls="mobile-menu">
+                        <span class="sr-only">Ouvrir le menu</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobile-menu" class="mt-3 hidden flex-col gap-2 border-t border-line pt-3 md:hidden">
+                <a href="{% url 'mobilite:accueil' %}" class="text-sm font-medium text-ink hover:text-forest transition">Accueil</a>
+                {% if user.is_authenticated %}
+                    {% if user.is_ssad %}
+                        <a href="{% url 'mobilite:vue_globale' %}" class="text-sm font-medium text-slate2 hover:text-forest transition">Mobilité</a>
+                    {% else %}
+                        <a href="{% url 'mobilite:mes_mobilites' %}" class="text-sm font-medium text-slate2 hover:text-forest transition">Mobilité</a>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'comptes:connexion' %}" class="text-sm font-medium text-slate2 hover:text-forest transition">Connexion</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+        <div class="max-w-6xl mx-auto w-full px-6 pt-6">
+            {% for message in messages %}
+                <div class="mb-2 px-4 py-3 rounded-md text-sm
+                    {% if message.tags == 'success' %} bg-forest/10 text-forest border border-forest/20
+                    {% elif message.tags == 'error' %} bg-red-50 text-red-800 border border-red-200
+                    {% else %} bg-gold/10 text-ink border border-gold/30 {% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block hero %}{% endblock %}
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-10">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const button = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            if (!button || !menu) return;
+
+            button.addEventListener('click', function () {
+                const expanded = button.getAttribute('aria-expanded') === 'true';
+                button.setAttribute('aria-expanded', String(!expanded));
+                menu.classList.toggle('hidden');
+                menu.classList.toggle('flex');
+            });
+        });
+    </script>
+
+    <footer class="bg-forest-dark text-white/70 mt-auto">
+        <div class="max-w-6xl mx-auto px-6 py-10 grid md:grid-cols-4 gap-8 text-sm">
+            <div>
+                <span class="font-display font-semibold text-white text-lg">EDSAE</span>
+                <p class="mt-2 text-white/50 text-xs leading-relaxed">École Doctorale des Sciences Agronomiques et de l'Eau</p>
+            </div>
+            <div>
+                <p class="font-mono text-xs uppercase tracking-widest text-white/40 mb-3">Navigation</p>
+                <ul class="space-y-2">
+                    <li><a href="{% url 'mobilite:accueil' %}" class="hover:text-white transition">Accueil</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="font-mono text-xs uppercase tracking-widest text-white/40 mb-3">Compte</p>
+                <ul class="space-y-2">
+                    {% if not user.is_authenticated %}
+                    <li><a href="{% url 'comptes:connexion' %}" class="hover:text-white transition">Connexion</a></li>
+                    <li><a href="{% url 'comptes:inscription' %}" class="hover:text-white transition">Inscription</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div>
+                <p class="font-mono text-xs uppercase tracking-widest text-white/40 mb-3">Mentions</p>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-white transition">Contact SSAD</a></li>
+                    <li><a href="https://una.bj" class="hover:text-white transition">Université Nationale d'Agriculture </a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/10 text-center text-xs text-white/40 py-4">© {% now "Y" %} EDSAE — Suivi de Mobilité</div>
+    </footer>
+
+</body>
+</html>

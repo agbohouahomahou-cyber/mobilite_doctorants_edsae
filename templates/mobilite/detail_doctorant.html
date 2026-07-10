@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Historique de mobilité{% endblock %}
+{% block content %}
+
+<a href="{% url 'mobilite:vue_globale' %}" class="text-sm text-slate2 hover:text-forest transition">&larr; Retour à la vue globale</a>
+
+<div class="mt-4 mb-8">
+    <p class="font-mono text-xs tracking-widest uppercase text-gold mb-2">Historique individuel</p>
+    <h1 class="font-display text-2xl md:text-3xl font-semibold text-forest">
+        {{ doctorant|default:"Doctorant" }}
+    </h1>
+</div>
+
+<div class="space-y-4">
+    {% for m in mobilites %}
+    <div class="bg-white rounded-xl border border-line shadow-sm p-5">
+        <div class="flex flex-wrap justify-between gap-2 text-sm">
+            <span class="inline-flex items-center gap-2 font-medium text-ink">
+                <span class="w-1.5 h-1.5 rounded-full
+                    {% if m.type_mobilite == 'recherche' %}bg-forest
+                    {% elif m.type_mobilite == 'colloque' %}bg-gold
+                    {% elif m.type_mobilite == 'formation' %}bg-forest-soft
+                    {% elif m.type_mobilite == 'cotutelle' %}bg-slate2
+                    {% else %}bg-line{% endif %}"></span>
+                {{ m.get_type_mobilite_display }} — {{ m.annee_mobilite }}
+            </span>
+            <span class="text-slate2 font-mono text-xs">{{ m.doctorant.promotion_label }}</span>
+        </div>
+        <p class="text-sm text-slate2 mt-2">{{ m.structure_accueil }} &middot; {{ m.financement }}</p>
+        {% if m.date_debut or m.date_fin %}
+        <p class="text-xs text-slate2 font-mono mt-1">{{ m.date_debut|default:"?" }} → {{ m.date_fin|default:"?" }}</p>
+        {% endif %}
+        {% if m.justificatif %}
+        <a href="{{ m.justificatif.url }}" class="text-xs text-forest underline mt-2 inline-block">Justificatif</a>
+        {% endif %}
+    </div>
+    {% empty %}
+    <div class="border border-dashed border-line rounded-xl p-10 text-center">
+        <p class="text-slate2 text-sm">Aucune mobilité enregistrée pour ce doctorant.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

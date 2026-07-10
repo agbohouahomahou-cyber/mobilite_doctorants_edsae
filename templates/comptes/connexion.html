@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Connexion{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="bg-white rounded-2xl border border-line shadow-sm p-8">
+        <div class="text-center mb-6">
+            <p class="font-mono text-xs tracking-widest uppercase text-gold mb-2">Accès sécurisé</p>
+            <h1 class="font-display text-2xl font-semibold text-forest">Connexion</h1>
+            <p class="text-sm text-slate2 mt-2">Bienvenue sur la plateforme de suivi des mobilités EDSAE.</p>
+        </div>
+        <form method="post" class="space-y-4 styled-form">
+            {% csrf_token %}
+            {% for field in form %}
+                <div>
+                    <label class="block text-sm font-medium text-slate2 mb-1.5">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <p class="text-red-600 text-xs mt-1">{{ field.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="w-full bg-forest text-white rounded-md py-2.5 font-semibold hover:bg-forest-dark transition">
+                Se connecter
+            </button>
+        </form>
+        <div class="text-sm text-slate2 mt-5 text-center space-y-1.5">
+            <p><a href="{% url 'comptes:mot_de_passe_oublie' %}" class="text-forest hover:underline">Mot de passe oublié ?</a></p>
+            <p>Pas encore de compte ? <a href="{% url 'comptes:inscription' %}" class="text-forest hover:underline">S'inscrire</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

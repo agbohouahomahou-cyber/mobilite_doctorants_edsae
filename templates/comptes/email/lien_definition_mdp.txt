@@ -1,0 +1,14 @@
+Bonjour Mlle/Mre {{ user.prenom }} {{ user.nom }},
+
+Un compte a été créé pour vous sur l'application de gestion doctorale
+de l'EDSAE avec le rôle : {{ user.get_role_display }}.
+
+Pour accéder à votre espace, définissez votre mot de passe en cliquant
+sur le lien ci-dessous (valable 3 jours) :
+
+{{ protocol }}://{{ domain }}/comptes/reinitialisation/{{ uid }}/{{ token }}/
+
+Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.
+
+Cordialement,
+L'équipe EDSAE

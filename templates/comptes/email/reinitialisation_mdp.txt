@@ -1,0 +1,10 @@
+Bonjour {{ user.prenom }},
+
+Vous avez demandé la réinitialisation de votre mot de passe sur EDSAE.
+
+Cliquez sur le lien ci-dessous pour choisir un nouveau mot de passe :
+{{ protocol }}://{{ domain }}{% url 'comptes:reinitialisation' uidb64=uid token=token %}
+
+Ce lien est valable 3 jours. Si vous n'êtes pas à l'origine de cette demande, ignorez cet email.
+
+L'équipe EDSAE

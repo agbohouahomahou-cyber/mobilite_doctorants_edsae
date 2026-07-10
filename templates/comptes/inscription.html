@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Inscription{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto">
+    <div class="bg-white rounded-2xl border border-line shadow-sm p-8">
+        <div class="text-center mb-6">
+            <p class="font-mono text-xs tracking-widest uppercase text-gold mb-2">Créer votre espace</p>
+            <h1 class="font-display text-2xl font-semibold text-forest">Créer un compte doctorant</h1>
+            <p class="text-sm text-slate2 mt-2">Remplissez les informations ci-dessous pour accéder à votre suivi de mobilité.</p>
+        </div>
+        <form method="post" class="space-y-4 styled-form">
+            {% csrf_token %}
+            {% for field in form %}
+                <div>
+                    <label class="block text-sm font-medium text-slate2 mb-1.5">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <p class="text-red-600 text-xs mt-1">{{ field.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="w-full bg-forest text-white rounded-md py-2.5 font-semibold hover:bg-forest-dark transition">
+                S'inscrire
+            </button>
+        </form>
+        <p class="text-sm text-slate2 mt-5 text-center">
+            Déjà inscrit ? <a href="{% url 'comptes:connexion' %}" class="text-forest hover:underline">Connexion</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

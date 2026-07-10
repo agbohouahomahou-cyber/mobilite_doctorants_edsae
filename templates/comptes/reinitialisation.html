@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if validlink %}Définir votre mot de passe{% else %}Lien invalide{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="bg-white rounded-2xl border border-line shadow-sm p-8">
+        {% if validlink %}
+            <div class="text-center mb-6">
+                <p class="font-mono text-xs tracking-widest uppercase text-gold mb-2">Sécurisation du compte</p>
+                <h1 class="font-display text-2xl font-semibold text-forest">Définir votre mot de passe</h1>
+                <p class="text-sm text-slate2 mt-2">Choisissez un mot de passe robuste pour activer votre accès à la plateforme EDSAE.</p>
+            </div>
+
+            <form method="post" novalidate class="space-y-4 styled-form">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div>
+                        <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-slate2 mb-1.5">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <p class="text-xs text-slate2 mt-1">{{ field.help_text }}</p>
+                        {% endif %}
+                        {% if field.errors %}
+                            <p class="text-red-600 text-xs mt-1">{{ field.errors|striptags }}</p>
+                        {% endif %}
+
+                        {% if field.name == 'new_password1' %}
+                            <div class="mt-2 h-2 w-full rounded-full bg-line overflow-hidden">
+                                <div id="strength-bar" class="h-full w-0 rounded-full transition-all duration-300" style="background:#EF4444;"></div>
+                            </div>
+                            <p id="strength-label" class="text-xs text-slate2 mt-1 hidden"></p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    <div class="rounded-lg border border-red-200 bg-red-50 p-3">
+                        {% for error in form.non_field_errors %}
+                            <p class="text-sm text-red-700">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="w-full bg-forest text-white rounded-md py-2.5 font-semibold hover:bg-forest-dark transition">
+                    Activer mon compte
+                </button>
+            </form>
+        {% else %}
+            <div class="text-center">
+                <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-3xl">⏱</div>
+                <h1 class="font-display text-2xl font-semibold text-forest">Lien invalide ou expiré</h1>
+                <p class="text-sm text-slate2 mt-3 leading-relaxed">Ce lien a déjà été utilisé ou a expiré. Demandez un nouveau lien pour poursuivre la procédure.</p>
+                <a href="{% url 'comptes:mot_de_passe_oublie' %}" class="mt-6 inline-flex w-full items-center justify-center rounded-md bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-dark transition">
+                    Demander un nouveau lien
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const pwd = document.querySelector('input[name="new_password1"]');
+  const bar = document.getElementById('strength-bar');
+  const lbl = document.getElementById('strength-label');
+
+  if (pwd && bar && lbl) {
+    pwd.addEventListener('input', () => {
+      const v = pwd.value;
+      let s = 0;
+      if (v.length >= 8) s++;
+      if (/[A-Z]/.test(v)) s++;
+      if (/[0-9]/.test(v)) s++;
+      if (/[^A-Za-z0-9]/.test(v)) s++;
+      const colors = ['#EF4444', '#F97316', '#EAB308', '#22C55E'];
+      const labels = ['Trop faible', 'Faible', 'Bon', 'Fort'];
+      const widths = ['25%', '50%', '75%', '100%'];
+      if (!v.length) {
+        bar.style.width = '0%';
+        lbl.classList.add('hidden');
+        return;
+      }
+      bar.style.width = widths[s - 1] || '10%';
+      bar.style.background = colors[s - 1] || '#EF4444';
+      lbl.classList.remove('hidden');
+      lbl.style.color = colors[s - 1] || '#EF4444';
+      lbl.textContent = labels[s - 1] || 'Trop faible';
+    });
+  }
+</script>
+{% endblock %}

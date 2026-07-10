@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Email envoyé{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="bg-white rounded-2xl border border-line shadow-sm p-8 text-center">
+        <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-forest/10 text-3xl">✉️</div>
+        <h1 class="font-display text-2xl font-semibold text-forest">Email envoyé</h1>
+        <p class="text-sm text-slate2 mt-3 leading-relaxed">
+            Si un compte existe avec cette adresse, vous recevrez un lien de réinitialisation dans quelques instants.
+        </p>
+        <p class="text-sm text-slate2 mt-2">Vérifiez également votre boîte de spams si nécessaire.</p>
+
+        <a href="{% url 'comptes:connexion' %}" class="mt-6 inline-flex w-full items-center justify-center rounded-md bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-dark transition">
+            Retour à la connexion
+        </a>
+
+        <p class="text-sm text-slate2 mt-4">
+            Lien non reçu ?
+            <a href="{% url 'comptes:mot_de_passe_oublie' %}" class="text-forest hover:underline font-medium">Réessayer</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

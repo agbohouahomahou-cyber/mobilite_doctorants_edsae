@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Déclarer une mobilité{% endblock %}
+{% block content %}
+
+<div class="max-w-lg mx-auto">
+    <p class="font-mono text-xs tracking-widest uppercase text-gold mb-2 text-center">Nouvelle déclaration</p>
+    <h1 class="font-display text-2xl font-semibold text-forest mb-8 text-center">Déclarer une mobilité</h1>
+
+    <div class="bg-white rounded-xl shadow-sm border border-line p-8">
+        <form method="post" enctype="multipart/form-data" class="styled-form space-y-5">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="bg-red-50 border border-red-200 text-red-800 text-sm rounded-md px-4 py-3">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+            {% for field in form %}
+                <div>
+                    <label class="block text-sm font-medium text-ink mb-1.5">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <p class="text-xs text-slate2 mt-1">{{ field.help_text }}</p>
+                    {% endif %}
+                    {% if field.errors %}
+                        <p class="text-red-600 text-xs mt-1">{{ field.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit"
+                class="w-full bg-forest text-white rounded-md py-2.5 font-semibold hover:bg-forest-dark transition">
+                Enregistrer
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

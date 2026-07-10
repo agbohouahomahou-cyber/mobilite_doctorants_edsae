@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Mot de passe oublié{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="bg-white rounded-2xl border border-line shadow-sm p-8">
+        <div class="text-center mb-6">
+            <p class="font-mono text-xs tracking-widest uppercase text-gold mb-2">Sécurité du compte</p>
+            <h1 class="font-display text-2xl font-semibold text-forest">Mot de passe oublié ?</h1>
+            <p class="text-sm text-slate2 mt-2">Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.</p>
+        </div>
+
+        <form method="post" novalidate class="space-y-4 styled-form">
+            {% csrf_token %}
+            <div>
+                <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-slate2 mb-1.5">Adresse e-mail</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <p class="text-red-600 text-xs mt-1">{{ form.email.errors|striptags }}</p>
+                {% endif %}
+            </div>
+            <button type="submit" class="w-full bg-forest text-white rounded-md py-2.5 font-semibold hover:bg-forest-dark transition">
+                Envoyer le lien
+            </button>
+        </form>
+
+        <div class="text-sm text-slate2 mt-5 text-center">
+            <a href="{% url 'comptes:connexion' %}" class="text-forest hover:underline">Retour à la connexion</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Accueil{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero-shell {
+        background-image:
+            linear-gradient(90deg, rgba(2, 10, 7, 0.86) 0%, rgba(8, 24, 16, 0.72) 38%, rgba(10, 29, 20, 0.28) 100%),
+            url("{% static 'images/mobilite.jpg' %}");
+        background-size: cover;
+        background-position: center;
+    }
+    .hero-shell::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.16) 100%);
+        pointer-events: none;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .cap { animation: float 4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .cap { animation: none; } }
+</style>
+{% endblock %}
+
+{% block hero %}
+<header class="relative overflow-hidden hero-shell min-h-[560px]">
+    <div class="relative z-10 max-w-6xl mx-auto px-6 pt-24 pb-40">
+        <span class="inline-flex items-center gap-2 text-white/90 text-xs font-mono tracking-widest uppercase border border-white/30 rounded-full px-4 py-1.5 mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-forest-soft"></span> Plateforme numérique EDSAE
+        </span>
+        <h1 class="font-display font-semibold text-4xl md:text-5xl text-white leading-[1.15] max-w-2xl mb-6">
+            Gestion des mobilités des doctorants de l'EDSAE
+        </h1>
+        <p class="text-white/85 text-base md:text-lg leading-relaxed max-w-xl mb-9">
+            La plateforme numérique qui centralise la déclaration et le suivi des mobilités académiques des doctorants de l'École Doctorale des Sciences Agronomiques et de l'Eau.
+        </p>
+        <div class="flex flex-wrap gap-3">
+            {% if user.is_authenticated %}
+                {% if user.is_ssad %}
+                <a href="{% url 'mobilite:tableau_bord' %}" class="inline-flex items-center gap-2 bg-white text-forest text-sm font-semibold px-6 py-3 rounded-md hover:bg-cream transition">Voir la vue globale <span>→</span></a>
+                {% else %}
+                <a href="{% url 'mobilite:mes_mobilites' %}" class="inline-flex items-center gap-2 bg-white text-forest text-sm font-semibold px-6 py-3 rounded-md hover:bg-cream transition">Mes mobilités <span>→</span></a>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'comptes:inscription' %}" class="inline-flex items-center gap-2 bg-white text-forest text-sm font-semibold px-6 py-3 rounded-md hover:bg-cream transition">Commencer <span>→</span></a>
+                <a href="{% url 'comptes:connexion' %}" class="border border-white/50 text-white text-sm font-semibold px-6 py-3 rounded-md hover:bg-white/10 transition">Se connecter</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<section class="pt-28 md:pt-40 pb-10">
+    <div class="max-w-4xl">
+        <p class="font-mono text-xs tracking-widest uppercase text-gold mb-3">Une démarche structurée</p>
+        <h2 class="font-display text-2xl md:text-3xl font-semibold text-forest mb-4">Un outil de suivi pensé pour l’accompagnement doctoral</h2>
+        <p class="text-slate2 text-sm md:text-base leading-relaxed">
+            La plateforme EDSAE accompagne les doctorants dans la gestion de leurs mobilités académiques, tout en offrant au SSAD une vue claire, ordonnée et exploitable des dossiers déclarés.
+        </p>
+    </div>
+</section>
+
+<section class="pb-16">
+    <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white border border-line rounded-2xl p-6 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center mb-4 font-display font-semibold">01</div>
+            <h3 class="font-display text-lg font-semibold text-ink mb-2">Déclaration simplifiée</h3>
+            <p class="text-sm text-slate2 leading-relaxed">Chaque mobilité peut être saisie de manière claire et structurée, avec les informations essentielles déjà regroupées.</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-6 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center mb-4 font-display font-semibold">02</div>
+            <h3 class="font-display text-lg font-semibold text-ink mb-2">Suivi harmonisé</h3>
+            <p class="text-sm text-slate2 leading-relaxed">Les fichiers et informations sont centralisés pour faciliter l’accès, la lecture et la traçabilité des démarches.</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-6 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center mb-4 font-display font-semibold">03</div>
+            <h3 class="font-display text-lg font-semibold text-ink mb-2">Rapports opérationnels</h3>
+            <p class="text-sm text-slate2 leading-relaxed">Les exports PDF et Word permettent de partager rapidement un résumé structuré des mobilités déclarées.</p>
+        </div>
+    </div>
+</section>
+
+<section class="pb-16">
+    <div class="bg-forest/5 border border-forest/10 rounded-2xl p-8 md:p-10">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div class="max-w-2xl">
+                <p class="font-mono text-xs tracking-widest uppercase text-gold mb-2">À destination des utilisateurs</p>
+                <h2 class="font-display text-2xl md:text-3xl font-semibold text-forest mb-3">Un espace de suivi à la fois académique et administratif</h2>
+                <p class="text-slate2 text-sm md:text-base leading-relaxed">
+                    Les doctorants disposent d’un espace personnel pour suivre leurs mobilités, tandis que le SSAD bénéficie d’un panorama cohérent et exploitable des dossiers.
+                </p>
+            </div>
+            <a href="{% url 'comptes:inscription' %}" class="inline-flex items-center justify-center rounded-md bg-forest px-5 py-3 text-sm font-semibold text-white hover:bg-forest-dark transition">
+                Créer un compte
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

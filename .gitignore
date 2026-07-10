@@ -1,0 +1,22 @@
+# Environnement
+.env
+venv/
+env/
+*.pyc
+__pycache__/
+
+# Django
+*.sqlite3
+/staticfiles/
+/media/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
