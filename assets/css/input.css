@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Project-specific overrides and components */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-white text-forest text-sm font-semibold px-6 py-3 rounded-md hover:bg-cream transition;
+  }
+}
+
+@layer utilities {
+  .scroll-reveal { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+  .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+}

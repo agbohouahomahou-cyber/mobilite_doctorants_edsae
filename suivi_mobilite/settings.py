@@ -128,7 +128,11 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static'] 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STORAGES = {
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 AUTH_USER_MODEL = "comptes.Utilisateur"
 
@@ -136,10 +140,9 @@ LOGIN_URL = "comptes:connexion"
 LOGIN_REDIRECT_URL = "mobilite:redirection_accueil"
 LOGOUT_REDIRECT_URL = "comptes:connexion"
 
-#EMAIL_BACKEND      = "django.core.mail.backends.console.EmailBackend"
-#DEFAULT_FROM_EMAIL = "noreply@monsite.com"
-
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_BACKEND = env(
+    'EMAIL_BACKEND', default='django.core.mail.backends.smtp.EmailBackend'
+)
 EMAIL_HOST = env('EMAIL_HOST', default='smtp.gmail.com')
 EMAIL_PORT = env.int('EMAIL_PORT', default=587)
 EMAIL_USE_TLS = env.bool('EMAIL_USE_TLS', default=True)

@@ -5,79 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Suivi de mobilité{% endblock %} — EDSAE</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-    tailwind.config = {
-      theme: { extend: {
-        colors: {
-          forest: { DEFAULT:'#1B4332', dark:'#12301F', mid:'#2D6A4F', soft:'#74C69D' },
-          cream: '#F8F7F2',
-          ink: '#1B1F1D',
-          slate2: '#5C6B62',
-          line: '#E4E4DC',
-          gold: '#C9A227',
-        },
-        fontFamily: {
-          display: ['"Playfair Display"','serif'],
-          body: ['Inter','sans-serif'],
-          mono: ['"DM Mono"','monospace'],
-        }
-      }}
-    }
-    </script>
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .font-display { font-family: 'Playfair Display', serif; }
-
-        /* Styles génériques pour les widgets Django (rendus sans classes par {{ field }}) */
-        .styled-form input[type="text"],
-        .styled-form input[type="number"],
-        .styled-form input[type="date"],
-        .styled-form input[type="email"],
-        .styled-form input[type="password"],
-        .styled-form input[type="file"],
-        .styled-form select,
-        .styled-form textarea {
-            width: 100%;
-            border: 1px solid #E4E4DC;
-            background: #F8F7F2;
-            border-radius: 0.5rem;
-            padding: 0.55rem 0.75rem;
-            font-size: 0.875rem;
-            color: #1B1F1D;
-            font-family: 'Inter', sans-serif;
-            transition: border-color .15s, box-shadow .15s;
-        }
-        .styled-form input:focus,
-        .styled-form select:focus,
-        .styled-form textarea:focus {
-            outline: none;
-            border-color: #1B4332;
-            box-shadow: 0 0 0 3px rgba(27,67,50,0.12);
-        }
-        .styled-form input[type="file"] {
-            padding: 0.4rem 0.5rem;
-            background: white;
-        }
-        .filter-form select,
-        .filter-form input {
-            border: 1px solid #E4E4DC;
-            background: white;
-            border-radius: 0.5rem;
-            padding: 0.5rem 0.75rem;
-            font-size: 0.875rem;
-            color: #1B1F1D;
-            min-width: 160px;
-        }
-        .filter-form select:focus,
-        .filter-form input:focus {
-            outline: none;
-            border-color: #1B4332;
-        }
-    </style>
-    {% block extra_head %}{% endblock %}
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+        <link rel="stylesheet" href="{% static 'css/site.css' %}">
+        <script src="{% static 'js/main.js' %}" defer></script>
+        {% block extra_head %}{% endblock %}
 </head>
 <body class="bg-cream text-ink min-h-screen flex flex-col">
 
@@ -156,21 +89,6 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-10">
         {% block content %}{% endblock %}
     </main>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const button = document.getElementById('mobile-menu-button');
-            const menu = document.getElementById('mobile-menu');
-            if (!button || !menu) return;
-
-            button.addEventListener('click', function () {
-                const expanded = button.getAttribute('aria-expanded') === 'true';
-                button.setAttribute('aria-expanded', String(!expanded));
-                menu.classList.toggle('hidden');
-                menu.classList.toggle('flex');
-            });
-        });
-    </script>
 
     <footer class="bg-forest-dark text-white/70 mt-auto">
         <div class="max-w-6xl mx-auto px-6 py-10 grid md:grid-cols-4 gap-8 text-sm">

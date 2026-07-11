@@ -1,0 +1,131 @@
+/* site.css - styles partagés de l’application */
+:root {
+    color-scheme: light;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #F8F7F2;
+    color: #1B1F1D;
+}
+
+.font-display {
+    font-family: 'Playfair Display', serif;
+}
+
+.hero-shell {
+    background-image:
+        linear-gradient(90deg, rgba(2, 10, 7, 0.86) 0%, rgba(8, 24, 16, 0.72) 38%, rgba(10, 29, 20, 0.28) 100%),
+        url("../images/mobilite.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Parallax layer */
+.hero-parallax {
+    position: absolute;
+    inset: 0;
+    background-image: url('../images/mobilite.jpg');
+    background-size: cover;
+    background-position: center;
+    transform: translateZ(0);
+    will-change: transform;
+    z-index: 5;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(2,10,7,0.86) 0%, rgba(8,24,16,0.72) 38%, rgba(10,29,20,0.28) 100%);
+    z-index: 10;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.cap {
+    animation: float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cap {
+        animation: none;
+    }
+}
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile menu improvements */
+.mobile-menu { display: none; }
+.mobile-menu.open { display: flex; }
+.mobile-menu-transition { transition: opacity .25s ease, transform .25s ease; }
+
+.menu-fade-enter { opacity: 0; transform: translateY(-6px); }
+.menu-fade-enter.menu-fade-enter-active { opacity: 1; transform: translateY(0); }
+
+.styled-form input[type="text"],
+.styled-form input[type="number"],
+.styled-form input[type="date"],
+.styled-form input[type="email"],
+.styled-form input[type="password"],
+.styled-form input[type="file"],
+.styled-form select,
+.styled-form textarea {
+    width: 100%;
+    border: 1px solid #E4E4DC;
+    background: #F8F7F2;
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    color: #1B1F1D;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.styled-form input:focus,
+.styled-form select:focus,
+.styled-form textarea:focus {
+    outline: none;
+    border-color: #1B4332;
+    box-shadow: 0 0 0 3px rgba(27,67,50,0.12);
+}
+
+.styled-form input[type="file"] {
+    padding: 0.4rem 0.5rem;
+    background: white;
+}
+
+.filter-form select,
+.filter-form input {
+    border: 1px solid #E4E4DC;
+    background: white;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: #1B1F1D;
+    min-width: 160px;
+}
+
+.filter-form select:focus,
+.filter-form input:focus {
+    outline: none;
+    border-color: #1B4332;
+}
