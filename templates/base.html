@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Suivi de mobilité{% endblock %} — EDSAE</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
         <link rel="stylesheet" href="{% static 'css/site.css' %}">
         <script src="{% static 'js/main.js' %}" defer></script>
@@ -44,7 +44,7 @@
                         <a href="{% url 'comptes:deconnexion' %}" class="font-semibold text-ink border border-line px-3 sm:px-4 py-2 rounded-md hover:border-forest transition">Déconnexion</a>
                     {% else %}
                         <a href="{% url 'comptes:connexion' %}" class="hidden sm:inline-block font-semibold text-ink border border-line px-3 sm:px-4 py-2 rounded-md hover:border-forest transition">Connexion</a>
-                        <a href="{% url 'comptes:inscription' %}" class="font-semibold text-white bg-forest px-3 sm:px-4 py-2 rounded-md hover:bg-forest-dark transition">S'inscrire</a>
+                        <a href="{% url 'comptes:inscription' %}" class="hidden sm:inline-block font-semibold text-white bg-forest px-3 sm:px-4 py-2 rounded-md hover:bg-forest-dark transition">S'inscrire</a>
                     {% endif %}
 
                     <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center rounded-md border border-line p-2 text-ink md:hidden" aria-expanded="false" aria-controls="mobile-menu">
@@ -57,15 +57,19 @@
             </div>
 
             <div id="mobile-menu" class="mt-3 hidden flex-col gap-2 border-t border-line pt-3 md:hidden">
-                <a href="{% url 'mobilite:accueil' %}" class="text-sm font-medium text-ink hover:text-forest transition">Accueil</a>
+                <a href="{% url 'mobilite:accueil' %}" class="font-semibold text-ink border border-line px-3 py-2 rounded-md hover:border-forest transition text-center">Accueil</a>
                 {% if user.is_authenticated %}
                     {% if user.is_ssad %}
-                        <a href="{% url 'mobilite:vue_globale' %}" class="text-sm font-medium text-slate2 hover:text-forest transition">Mobilité</a>
+                        <a href="{% url 'mobilite:vue_globale' %}" class="font-semibold text-ink border border-line px-3 py-2 rounded-md hover:border-forest transition text-center">Mobilité</a>
                     {% else %}
-                        <a href="{% url 'mobilite:mes_mobilites' %}" class="text-sm font-medium text-slate2 hover:text-forest transition">Mobilité</a>
+                        <a href="{% url 'mobilite:mes_mobilites' %}" class="font-semibold text-ink border border-line px-3 py-2 rounded-md hover:border-forest transition text-center">Mobilité</a>
                     {% endif %}
+                    <a href="{% url 'comptes:deconnexion' %}" class="font-semibold text-ink border border-line px-3 py-2 rounded-md hover:border-forest transition text-center">Déconnexion</a>
                 {% else %}
-                    <a href="{% url 'comptes:connexion' %}" class="text-sm font-medium text-slate2 hover:text-forest transition">Connexion</a>
+                    <div class="flex flex-col gap-2 pt-2 border-t border-line">
+                        <a href="{% url 'comptes:connexion' %}" class="font-semibold text-ink border border-line px-3 py-2 rounded-md hover:border-forest transition text-center">Connexion</a>
+                        <a href="{% url 'comptes:inscription' %}" class="font-semibold text-white bg-forest px-3 py-2 rounded-md hover:bg-forest-dark transition text-center">S'inscrire</a>
+                    </div>
                 {% endif %}
             </div>
         </div>
