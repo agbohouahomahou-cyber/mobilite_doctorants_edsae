@@ -10,6 +10,15 @@
         </div>
         <form method="post" class="space-y-4 styled-form">
             {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="bg-red-50 border border-red-200 text-red-600 text-sm rounded-md px-4 py-3">
+                    {% for erreur in form.non_field_errors %}
+                        <p>{{ erreur }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
             {% for field in form %}
                 <div>
                     <label class="block text-sm font-medium text-slate2 mb-1.5">{{ field.label }}</label>
